@@ -22,8 +22,8 @@ no app code, only an XML watch face plus images and fonts.
 | Minute ticks turning gold toward the daily step goal | `[STEP_PERCENT]` |
 | Planet that drains with the battery (crimson under 15%), % below it | `[BATTERY_PERCENT]` |
 | Moon on the planet's ring, live phase (Southern Hemisphere view) | `[MOON_PHASE_POSITION]` |
-| BIO readout at 9 | `[HEART_RATE]` |
-| ATM readout at 3 (temperature, high/low) | `[WEATHER.*]` |
+| BIO readout at 9, tap to open Samsung Health heart rate | `[HEART_RATE]` |
+| ATM readout at 3 (temperature, high/low), tap to open Weather | `[WEATHER.*]` |
 | Level marks at 3 and 9 that lean slightly with the wrist | `[ACCELEROMETER_ANGLE_X]` |
 | Date at 6, in the watch's language | `[DAY_OF_WEEK_S]`, `[DAY]`, `[MONTH_S]` |
 
@@ -110,6 +110,9 @@ it's turned back on.
   them swing by almost an hour mark.
 - The star's step from 59 s to 0 s uses `angleDirection="CLOCKWISE"` so it keeps moving forward.
 - `[MOON_PHASE_POSITION]` 0 is treated as the new moon.
+- Tap actions: heart rate uses the WFF `HEALTH_HEART_RATE` shortcut. Weather has no shortcut, so the
+  pod launches Samsung's `com.samsung.android.watch.weather/.ui.WeatherActivity` directly; on a
+  watch without that app the tap does nothing.
 - Memory: passes Google's [memory footprint evaluator](https://github.com/google/watchface/tree/main/play-validations)
   with about 0.4 MB active (limit 100 MB) and 1.6 MB ambient (limit 10 MB).
 

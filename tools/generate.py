@@ -125,27 +125,40 @@ def level_marks():
                  extra='pivotX="0.5" pivotY="0.5"')
 
 
-def value_or_dash(name, x, avail_expr, value_fmt, *exprs):
+def value_or_dash(name, avail_expr, value_fmt, *exprs):
     """Big number that falls back to '--' when the data isn't there."""
-    big = lambda content: text(name, x, 203, 80, 36, font(content, FONT_NUM, 31, INK))
+    big = lambda content: text(name, 0, 18, 80, 36, font(content, FONT_NUM, 31, INK))
     return (f'<Condition><Expressions><Expression name="ok">{esc(avail_expr)}</Expression></Expressions>'
             f'<Compare expression="ok">{big(tmpl(value_fmt, *exprs))}</Compare>'
             f'<Default>{big("--")}</Default></Condition>')
 
 
+# Tap targets. HEALTH_HEART_RATE is a WFF system shortcut; Weather has none, so it is opened by
+# its activity (found on the watch with `cmd package resolve-activity`).
+LAUNCH_HEART_RATE = "HEALTH_HEART_RATE"
+LAUNCH_WEATHER = "com.samsung.android.watch.weather/com.samsung.android.watch.weather.ui.WeatherActivity"
+
+
 def readouts():
-    hr_x, wx_x = 101, 269    # pods centred at x=141 (9 o'clock) and x=309 (3 o'clock)
+    # each pod is an 80 x 72 group, so a tap anywhere on it opens its app;
+    # pods are centred at x=141 (9 o'clock) and x=309 (3 o'clock)
     small = lambda content: font(content, FONT_MONO, 10.3, GRAY, 0.14)
-    hr = (text("hr-label", hr_x, 189, 80, 16, small("BIO"))
-          + value_or_dash("hr-value", hr_x, "[HEART_RATE] > 0", "%d", "[HEART_RATE]")
-          + text("hr-unit", hr_x, 238, 80, 16, small("BPM")))
-    wx = (text("wx-label", wx_x, 189, 80, 16, small("ATM"))
-          + value_or_dash("wx-value", wx_x, "[WEATHER.IS_AVAILABLE]", "%d°", "[WEATHER.TEMPERATURE]")
-          + f'<Condition><Expressions><Expression name="ok">[WEATHER.IS_AVAILABLE]</Expression></Expressions>'
-            f'<Compare expression="ok">'
-          + text("wx-range", wx_x, 238, 80, 16,
-                 small(tmpl("H%d L%d", "[WEATHER.TEMPERATURE_HIGH]", "[WEATHER.TEMPERATURE_LOW]")))
-          + "</Compare></Condition>")
+
+    def pod(name, x, launch, body):
+        return group(name, f'<Launch target="{launch}"/>' + body, x=x, y=185, w=80, h=72)
+
+    hr = pod("hr", 101, LAUNCH_HEART_RATE,
+             text("hr-label", 0, 4, 80, 16, small("BIO"))
+             + value_or_dash("hr-value", "[HEART_RATE] > 0", "%d", "[HEART_RATE]")
+             + text("hr-unit", 0, 53, 80, 16, small("BPM")))
+    wx = pod("wx", 269, LAUNCH_WEATHER,
+             text("wx-label", 0, 4, 80, 16, small("ATM"))
+             + value_or_dash("wx-value", "[WEATHER.IS_AVAILABLE]", "%d°", "[WEATHER.TEMPERATURE]")
+             + f'<Condition><Expressions><Expression name="ok">[WEATHER.IS_AVAILABLE]</Expression></Expressions>'
+               f'<Compare expression="ok">'
+             + text("wx-range", 0, 53, 80, 16,
+                    small(tmpl("H%d L%d", "[WEATHER.TEMPERATURE_HIGH]", "[WEATHER.TEMPERATURE_LOW]")))
+             + "</Compare></Condition>")
     return group("readouts", AMBIENT_HIDE + hr + wx)
 
 
