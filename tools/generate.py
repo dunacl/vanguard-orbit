@@ -197,7 +197,7 @@ def readouts():
              + f'<Condition><Expressions><Expression name="ok">[WEATHER.DAYS.0.IS_AVAILABLE]</Expression></Expressions>'
                f'<Compare expression="ok">'
              + text("wx-range", 0, 53, 80, 16,
-                    small(tmpl("H%d L%d", "[WEATHER.DAYS.0.TEMPERATURE_HIGH]", "[WEATHER.DAYS.0.TEMPERATURE_LOW]")))
+                    small(tmpl("↑%d° ↓%d°", "[WEATHER.DAYS.0.TEMPERATURE_HIGH]", "[WEATHER.DAYS.0.TEMPERATURE_LOW]")))
              + "</Compare></Condition>")
     return switch("readouts", group("readouts", AMBIENT_HIDE + hr + wx))
 
@@ -455,7 +455,7 @@ def preview_svg():
     out.append(f'<text x="{C}" y="{f(C + 176 * S + 12)}" font-size="35" {num}>6</text>')
     for x in (31, 392):
         out.append(f'<rect x="{x}" y="223" width="27" height="4" rx="2" fill="{P_FLARE}"/>')
-    for cx, label, value, unit in ((141, "BIO", "72", "BPM"), (309, "ATM", "18°", "H22 L11")):
+    for cx, label, value, unit in ((141, "BIO", "72", "BPM"), (309, "ATM", "18°", "↑22° ↓11°")):
         out.append(f'<text x="{cx}" y="201" font-size="10.3" fill="{GRAY}" letter-spacing="1.4" {mono}>{label}</text>')
         out.append(f'<text x="{cx}" y="232" font-size="31" {num}>{value}</text>')
         out.append(f'<text x="{cx}" y="250" font-size="10.3" fill="{GRAY}" letter-spacing="1.4" {mono}>{unit}</text>')
