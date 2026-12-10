@@ -30,6 +30,18 @@ no app code, only an XML watch face plus images and fonts.
 Heart rate and weather show `--` until the watch has a reading. Always-on mode drops the star,
 readouts, minor ticks and colors, and shows outline hands with dimmed hour ticks on black.
 
+### Customize
+
+Long-press the watch face and tap **Customize** (Personalizar). Labels are in English and Spanish.
+
+| Setting | Options | Default |
+|---|---|---|
+| Color theme | Vanguard, Nebula, Glacier, Ember, Mono | Vanguard |
+| Level marks | on, or off to show the 3 and 9 numerals instead | on |
+| Heart rate and weather | on / off | on |
+| Step ticks | on / off | on |
+| Southern Hemisphere moon | on / off (off lights the moon the northern way) | on |
+
 ### Palette
 
 | Role | Color |
@@ -41,12 +53,15 @@ readouts, minor ticks and colors, and shows outline hands with dimmed hour ticks
 | Navy (planet, orbit) | `#304C7A` |
 | Dial | `#0B111C` |
 
+That's the Vanguard theme. Each theme swaps the crimson, orange, gold and navy roles; the dial,
+hands, numerals and star stay the same. Themes are defined in `THEMES` in `tools/generate.py`.
+
 ## Project layout
 
 ```
 tools/generate.py                    source of truth: design tokens and geometry
 app/src/main/res/raw/watchface.xml   generated watch face (do not hand-edit)
-app/src/main/res/drawable/           generated star, 28 moon phases, preview
+app/src/main/res/drawable/           generated star, moon phases (south and north), setting icons, preview
 app/src/main/res/font/               Barlow Condensed SemiBold, JetBrains Mono
 app/src/main/res/xml/watch_face_info.xml
 app/src/main/AndroidManifest.xml     declares WFF version 2, hasCode=false
@@ -56,7 +71,7 @@ licenses/                            font licenses (SIL Open Font License 1.1)
 
 ## Change the design
 
-Edit the tokens at the top of `tools/generate.py` (colors, `SOUTHERN_HEMISPHERE`, sizes), then
+Edit the tokens at the top of `tools/generate.py` (`THEMES`, `SWITCHES`, colors, sizes), then
 regenerate. This needs `rsvg-convert` (librsvg) for the images.
 
 ```sh

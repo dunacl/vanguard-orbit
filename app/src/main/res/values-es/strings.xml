@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menú Personalizar -->
+    <string name="cfg_theme">Tema de color</string>
+    <string name="theme_vanguard">Vanguardia</string>
+    <string name="theme_nebula">Nebulosa</string>
+    <string name="theme_glacier">Glaciar</string>
+    <string name="theme_ember">Brasa</string>
+    <string name="theme_mono">Mono</string>
+    <string name="cfg_tilt">Marcas de nivel</string>
+    <string name="cfg_readouts">Pulso y clima</string>
+    <string name="cfg_steps">Marcas de pasos</string>
+    <string name="cfg_south">Luna del hemisferio sur</string>
+</resources>

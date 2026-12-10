@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vanguard Orbit</string>
+
+    <!-- Customize menu -->
+    <string name="cfg_theme">Color theme</string>
+    <string name="theme_vanguard">Vanguard</string>
+    <string name="theme_nebula">Nebula</string>
+    <string name="theme_glacier">Glacier</string>
+    <string name="theme_ember">Ember</string>
+    <string name="theme_mono">Mono</string>
+    <string name="cfg_tilt">Level marks</string>
+    <string name="cfg_readouts">Heart rate and weather</string>
+    <string name="cfg_steps">Step ticks</string>
+    <string name="cfg_south">Southern Hemisphere moon</string>
 </resources>
