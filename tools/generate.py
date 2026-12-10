@@ -303,11 +303,26 @@ def hub():
 
     moon = moon_dark + switch("south", phases("s"), phases("n"))
 
-    pct = lambda name, color, alpha_expr: text(
-        name, 195, 267, 60, 16, font(tmpl("%d%%", "[BATTERY_PERCENT]"), FONT_MONO, 11.3, color, 0.08),
-        extra_children=f'<Transform target="alpha" value="{esc(alpha_expr)}"/>')
-    labels = (pct("battery-pct", GRAY, "[BATTERY_PERCENT] >= 15 ? 255 : 0")
-              + pct("battery-pct-low", ACCENT, "[BATTERY_PERCENT] >= 15 ? 0 : 255"))
+    def pct(name, x, align, color, alpha_expr):
+        return (f'<PartText name="{name}" x="{x}" y="267" width="60" height="16">'
+                f'<Transform target="alpha" value="{esc(alpha_expr)}"/>'
+                f'<Text align="{align}">'
+                + font(tmpl("%d%%", "[BATTERY_PERCENT]"), FONT_MONO, 11.3, color, 0.08)
+                + '</Text></PartText>')
+
+    def battery_pct(x, align):
+        return (pct("battery-pct", x, align, GRAY, "[BATTERY_PERCENT] >= 15 ? 255 : 0")
+                + pct("battery-pct-low", x, align, ACCENT, "[BATTERY_PERCENT] >= 15 ? 0 : 255"))
+
+    # battery % left of centre and today's steps right of it, in the step-tick color;
+    # with the step ticks switched off, the step number goes too and the battery % re-centres
+    steps_number = (f'<PartText name="steps-count" x="231" y="267" width="70" height="16">'
+                    f'<Text align="START">'
+                    + font(tmpl("%d", "[STEP_COUNT]"), FONT_MONO, 11.3, GOLD, 0.08)
+                    + '</Text></PartText>')
+    labels = switch("steps",
+                    group("battery-and-steps", battery_pct(159, "END") + steps_number),
+                    group("battery-only", battery_pct(195, "CENTER")))
 
     aod_dot = circle_draw("hub-aod", C, C, 7.2,
                           f'<Fill color="#000000"/><Stroke color="{ACCENT}" thickness="1.5"/>')
@@ -461,7 +476,10 @@ def preview_svg():
     out.append(f'<circle cx="{f(mx)}" cy="{f(my)}" r="7.5" fill="{GROUND}"/>')
     out.append(f'<g transform="translate({f(mx)} {f(my)})"><circle r="5.6" fill="{P_GOLD}" fill-opacity="{f(EMPTY_ALPHA / 255)}"/>'
                f'<path d="{moon_path(8 / 28, 5.6)}" fill="{P_GOLD}"{flip}/></g>')
-    out.append(f'<text x="{C}" y="279" font-size="11.3" fill="{GRAY}" {mono}>76%</text>')
+    out.append(f'<text x="219" y="279" font-size="11.3" fill="{GRAY}" text-anchor="end" '
+               f'font-family="JetBrains Mono, Menlo, monospace">76%</text>')
+    out.append(f'<text x="231" y="279" font-size="11.3" fill="{P_GOLD}" '
+               f'font-family="JetBrains Mono, Menlo, monospace">5040</text>')
     sec_a = 36 * 6
     cy = C - ORBIT_R
     out.append(f'<g transform="rotate({sec_a} {C} {C})">')

@@ -19,7 +19,8 @@ no app code, only an XML watch face plus images and fonts.
 |---|---|
 | Hour and minute hands | `[HOUR_0_11]`, `[MINUTE]`, `[SECOND]` |
 | Star orbiting once a minute, with a springy step each second | `[SECOND]` |
-| Minute ticks turning gold toward the daily step goal | `[STEP_PERCENT]` |
+| Minute ticks turning gold toward the daily step goal (each tick is 1/60 of the goal) | `[STEP_PERCENT]` |
+| Today's step count, in gold next to the battery % | `[STEP_COUNT]` |
 | Planet that drains with the battery (crimson under 15%), % below it | `[BATTERY_PERCENT]` |
 | Moon on the planet's ring, live phase (Southern Hemisphere view) | `[MOON_PHASE_POSITION]` |
 | BIO readout at 9, tap to open Samsung Health heart rate | `[HEART_RATE]` |
@@ -39,7 +40,7 @@ Long-press the watch face and tap **Customize** (Personalizar). Labels are in En
 | Color theme | Vanguard, Nebula, Glacier, Ember, Mono | Vanguard |
 | Level marks | on, or off to show the 3 and 9 numerals instead | on |
 | Heart rate and weather | on / off | on |
-| Step ticks | on / off | on |
+| Step ticks | on / off (off also hides the step count) | on |
 | Southern Hemisphere moon | on / off (off lights the moon the northern way) | on |
 
 ### Palette
