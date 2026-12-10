@@ -125,6 +125,9 @@ it's turned back on.
   them swing by almost an hour mark.
 - The star's step from 59 s to 0 s uses `angleDirection="CLOCKWISE"` so it keeps moving forward.
 - `[MOON_PHASE_POSITION]` 0 is treated as the new moon.
+- Weather high/low use `[WEATHER.DAYS.0.TEMPERATURE_HIGH]` and `_LOW`. The shorter
+  `[WEATHER.TEMPERATURE_HIGH]` passes the schema, but the Samsung runtime rejects it, which hid the
+  line and made the Customize screen hang.
 - Tap actions: heart rate uses the WFF `HEALTH_HEART_RATE` shortcut. Weather has no shortcut, so the
   pod launches Samsung's `com.samsung.android.watch.weather/.ui.WeatherActivity` directly; on a
   watch without that app the tap does nothing.

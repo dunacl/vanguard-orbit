@@ -191,10 +191,13 @@ def readouts():
     wx = pod("wx", 269, LAUNCH_WEATHER,
              text("wx-label", 0, 4, 80, 16, small("ATM"))
              + value_or_dash("wx-value", "[WEATHER.IS_AVAILABLE]", "%d°", "[WEATHER.TEMPERATURE]")
-             + f'<Condition><Expressions><Expression name="ok">[WEATHER.IS_AVAILABLE]</Expression></Expressions>'
+             # today's forecast high/low. WEATHER.TEMPERATURE_HIGH/LOW pass the schema, but the
+             # Samsung runtime rejects them ("Data source ... is invalid") and the Customize editor
+             # then hangs; the DAYS.0 forms work.
+             + f'<Condition><Expressions><Expression name="ok">[WEATHER.DAYS.0.IS_AVAILABLE]</Expression></Expressions>'
                f'<Compare expression="ok">'
              + text("wx-range", 0, 53, 80, 16,
-                    small(tmpl("H%d L%d", "[WEATHER.TEMPERATURE_HIGH]", "[WEATHER.TEMPERATURE_LOW]")))
+                    small(tmpl("H%d L%d", "[WEATHER.DAYS.0.TEMPERATURE_HIGH]", "[WEATHER.DAYS.0.TEMPERATURE_LOW]")))
              + "</Compare></Condition>")
     return switch("readouts", group("readouts", AMBIENT_HIDE + hr + wx))
 
