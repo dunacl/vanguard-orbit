@@ -135,8 +135,12 @@ it's turned back on.
 - Memory: passes Google's [memory footprint evaluator](https://github.com/google/watchface/tree/main/play-validations)
   with about 0.4 MB active (limit 100 MB) and 1.6 MB ambient (limit 10 MB).
 
-## Licenses
+## License
 
-The fonts are by The Barlow Project Authors and The JetBrains Mono Project Authors, under the
-SIL Open Font License 1.1 (see `licenses/`). This watch face is a personal project and is not
-affiliated with any game or studio.
+The code, watch face XML and generated images are released under the [MIT License](LICENSE).
+
+The bundled fonts are not covered by it: Barlow Condensed (The Barlow Project Authors) and
+JetBrains Mono (The JetBrains Mono Project Authors) are under the SIL Open Font License 1.1,
+see `licenses/`.
+
+This watch face is a personal project and is not affiliated with or endorsed by any game or studio.
