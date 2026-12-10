@@ -1,0 +1,33 @@
+# Private working notes
+documentation/
+
+# Gradle and build output
+.gradle/
+build/
+app/build/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Local machine configuration
+local.properties
+
+# Signing keys
+*.jks
+*.keystore
+
+# IDEs and editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
