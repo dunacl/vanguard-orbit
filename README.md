@@ -110,6 +110,8 @@ it's turned back on.
   them swing by almost an hour mark.
 - The star's step from 59 s to 0 s uses `angleDirection="CLOCKWISE"` so it keeps moving forward.
 - `[MOON_PHASE_POSITION]` 0 is treated as the new moon.
+- Memory: passes Google's [memory footprint evaluator](https://github.com/google/watchface/tree/main/play-validations)
+  with about 0.4 MB active (limit 100 MB) and 1.6 MB ambient (limit 10 MB).
 
 ## Licenses
 
